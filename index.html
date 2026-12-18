@@ -238,6 +238,68 @@
             </dl>
           </article>
         </div>
+
+        <div class="experience-subsection">
+          <h3>Personal Projects</h3>
+          <p class="subsection-note">Machine learning projects with public code and a live demo you can try.</p>
+          <div class="projects-grid">
+            <article class="project-card">
+              <h4>Customer Feedback Analyser</h4>
+              <p class="project-duration">Personal project · 2026</p>
+              <p class="project-description">An NLP model that reads a clothing review and predicts whether the customer would recommend the product, with a focus on catching the minority of unhappy customers and explaining each prediction.</p>
+              <dl class="project-details project-details-compact">
+                <div>
+                  <dt>Approach</dt>
+                  <dd>TF-IDF features from review titles and text; SMOTE class balancing applied inside cross-validation; Naive Bayes, Logistic Regression and Random Forest tuned on macro F1, with tuned decision thresholds; SHAP and LIME to explain predictions. Trained on a public dataset of 23,486 reviews.</dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>On 7,751 held-out reviews: 88% accuracy, and the F1 score for unhappy customers improved from 0.59 to 0.68 over the baseline. Deployed as a web app that explains which words drove each prediction.</dd>
+                </div>
+              </dl>
+              <div class="project-technologies">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">scikit-learn</span>
+                <span class="tech-tag">imbalanced-learn</span>
+                <span class="tech-tag">NLP</span>
+                <span class="tech-tag">SHAP</span>
+                <span class="tech-tag">LIME</span>
+                <span class="tech-tag">Streamlit</span>
+              </div>
+              <div class="project-links">
+                <a href="https://clothing-review-analyser.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-play-circle" aria-hidden="true"></i> Live demo</a>
+                <a href="https://github.com/kalyana-tirupathi-rao/clothing-review-analyser" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </article>
+            <article class="project-card">
+              <h4>Facial Emotion Recognition</h4>
+              <p class="project-duration">Personal project · 2026</p>
+              <p class="project-description">Detects faces in photos, webcam streams or video and classifies each face into one of seven emotions.</p>
+              <dl class="project-details project-details-compact">
+                <div>
+                  <dt>Approach</dt>
+                  <dd>Modernised an open-source real-time emotion app and its pretrained mini-Xception CNN (trained on FER-2013 by its original authors, who are credited in the repository). I converted the Keras model to ONNX for lightweight deployment, fixed bugs in the original script and built a web demo.</dd>
+                </div>
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>The 236 KB ONNX model gives the same predictions as the original on all 327 faces in a test video, and runs without TensorFlow. The original authors report 66% test accuracy on FER-2013.</dd>
+                </div>
+              </dl>
+              <div class="project-technologies">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">ONNX Runtime</span>
+                <span class="tech-tag">CNN</span>
+                <span class="tech-tag">Computer Vision</span>
+                <span class="tech-tag">Streamlit</span>
+              </div>
+              <div class="project-links">
+                <a href="https://facials-emotion-recognition.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-play-circle" aria-hidden="true"></i> Live demo</a>
+                <a href="https://github.com/kalyana-tirupathi-rao/facial-emotion-recognition" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 

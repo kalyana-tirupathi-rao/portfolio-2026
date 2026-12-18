@@ -47,6 +47,17 @@ describe('Content accuracy and links', () => {
     expect(hrefs).toContain('mailto:kalyanatirupathirao@gmail.com');
   });
 
+  it('gives every personal project a live demo and a code link', () => {
+    const cards = Array.from(document.querySelectorAll('#projects .projects-grid .project-card'));
+    expect(cards.length).toBe(2);
+    cards.forEach(card => {
+      const hrefs = Array.from(card.querySelectorAll('.project-links a')).map(a => a.getAttribute('href'));
+      const name = card.querySelector('h4').textContent;
+      expect(hrefs.some(h => /^https:\/\/[a-z0-9-]+\.streamlit\.app\/?$/.test(h)), name).toBe(true);
+      expect(hrefs.some(h => h.startsWith('https://github.com/kalyana-tirupathi-rao/')), name).toBe(true);
+    });
+  });
+
   it('opens external links safely in a new tab', () => {
     const external = Array.from(document.querySelectorAll('a[href^="http"]'));
     expect(external.length).toBeGreaterThan(0);

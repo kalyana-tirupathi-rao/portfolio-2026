@@ -848,6 +848,38 @@ main section[id] {
   font-size: 0.9rem;
 }
 
+.project-card .project-technologies {
+  margin: 1.25rem 0 0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--surface);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+  color: var(--white);
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.12);
+}
+
 /* ===== Education Section ===== */
 
 
@@ -1684,7 +1716,8 @@ button:focus-visible {
     grid-template-columns: repeat(4, 1fr);
   }
   .projects-grid {
-    grid-template-columns: repeat(3, 1fr);
+    /* fill the row with however many cards there are (2 cards = 2 wide columns, 3+ = 3 per row) */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
   .interests-grid {
     grid-template-columns: repeat(5, 1fr);
