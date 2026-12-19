@@ -3,7 +3,7 @@
   "@type": "Person",
   "name": {{ site.name | dump | safe }},
   "url": {{ (site.url + "/") | dump | safe }},
-  "image": {{ ("/assets/img/portrait-192.jpg" | absolute(site.url)) | dump | safe }},
+  "image": {{ ("/assets/img/portrait-1200.jpg" | absolute(site.url)) | dump | safe }},
   "jobTitle": {{ site.role | dump | safe }},
   "worksFor": { "@type": "Organization", "name": {{ site.employer | dump | safe }} },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ education[1].institution | dump | safe }} },

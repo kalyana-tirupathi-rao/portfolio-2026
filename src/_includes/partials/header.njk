@@ -8,7 +8,10 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="wordmark" href="/">
-      <span class="wordmark__mark" aria-hidden="true">KTR</span>
+      <picture class="wordmark__mark">
+        <source type="image/webp" srcset="/assets/img/avatar-64.webp 2x">
+        <img src="/assets/img/avatar-64.jpg" width="32" height="32" alt="">
+      </picture>
       <span class="wordmark__name">{{ site.name }}</span>
     </a>
     <nav class="site-nav" aria-label="Main">

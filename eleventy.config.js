@@ -1,6 +1,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
-  eleventyConfig.addPassthroughCopy({ 'src/favicon.svg': 'favicon.svg' });
+  eleventyConfig.addPassthroughCopy({ 'src/favicon.ico': 'favicon.ico' });
+  eleventyConfig.addPassthroughCopy({ 'src/apple-touch-icon.png': 'apple-touch-icon.png' });
 
   // "0.59" -> "59" (percentage of the chart's 0–1 axis)
   eleventyConfig.addFilter('pct', (value) => Math.round(Number(value) * 100));

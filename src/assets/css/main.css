@@ -191,9 +191,9 @@ main:focus { outline: none; }
   display: inline-flex; align-items: center; gap: var(--space-3);
   text-decoration: none; margin-right: auto;
 }
-.wordmark__mark {
-  font-family: var(--font-mono); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.08em;
-  padding: 0.2rem 0.45rem; border: 1px solid var(--rule-strong);
+.wordmark__mark img {
+  width: 2rem; height: 2rem; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule-strong);
 }
 .wordmark__name { font-weight: 600; font-size: 0.9375rem; }
 .site-nav ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
@@ -246,8 +246,8 @@ main:focus { outline: none; }
 }
 .hero__id { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
 .hero__portrait {
-  width: 3rem; height: 3rem; object-fit: cover;
-  border-radius: 50%; filter: grayscale(0.15) contrast(1.02);
+  width: 4rem; height: 4rem; object-fit: cover;
+  border-radius: 50%; box-shadow: 0 0 0 1px var(--rule-strong);
 }
 .hero__title { font-weight: 400; }
 .hero__name {
@@ -301,7 +301,7 @@ main:focus { outline: none; }
 }
 .pipeline__map {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) 2.25rem minmax(0, 1fr) 2.25rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) 3rem minmax(0, 1fr) 3rem minmax(0, 1fr);
   align-items: center;
   padding: var(--space-6) var(--space-4) var(--space-5);
   background-image: radial-gradient(var(--rule) 1px, transparent 1px);
@@ -339,7 +339,8 @@ main:focus { outline: none; }
 .pipeline__node-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
 .pipeline__node-kind { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-3); line-height: 1.35; }
 
-/* Connectors: a line from oxide to teal, with a batch that runs along it */
+/* Connectors: a line from oxide to teal. Batches of data flow along it
+   continuously, so the diagram reads as a running pipeline. */
 .pipeline__link {
   position: relative; height: 2px; margin-top: 1.4rem;
   background: linear-gradient(90deg, var(--legacy), var(--cloud));
@@ -350,18 +351,36 @@ main:focus { outline: none; }
   width: 7px; height: 7px; border-top: 2px solid var(--cloud); border-right: 2px solid var(--cloud);
   transform: translate(0, -50%) rotate(45deg);
 }
-.pipeline__batch {
-  position: absolute; left: 0; top: 50%;
-  width: 8px; height: 8px; margin-top: -4px;
-  background: var(--legacy);
-  opacity: 0;
+.pipeline__batch { position: absolute; inset: 0; }
+.pipeline__batch::before,
+.pipeline__batch::after {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px;
+  background: var(--legacy); opacity: 0;
 }
-.pipeline__map.is-running .pipeline__batch { animation: batch-run 900ms var(--ease) both; }
-.pipeline__map.is-running .pipeline__link:nth-of-type(4) .pipeline__batch { animation-delay: 500ms; }
-@keyframes batch-run {
-  0%   { opacity: 1; left: 0; background: var(--legacy); }
-  85%  { opacity: 1; background: var(--cloud); }
-  100% { opacity: 0; left: calc(100% - 8px); background: var(--cloud); }
+.pipeline__link:nth-of-type(4) .pipeline__batch::before,
+.pipeline__link:nth-of-type(4) .pipeline__batch::after { background: var(--cloud); }
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline__batch::before,
+  .pipeline__batch::after { animation: batch-flow 2.4s linear infinite; }
+  .pipeline__batch::after { animation-delay: -1.2s; }
+  .pipeline__link:nth-of-type(2) .pipeline__batch::before,
+  .pipeline__link:nth-of-type(2) .pipeline__batch::after { animation-name: batch-flow-shift; }
+  .pipeline__link:nth-of-type(4) .pipeline__batch::before { animation-delay: -0.6s; }
+  .pipeline__link:nth-of-type(4) .pipeline__batch::after { animation-delay: -1.8s; }
+}
+@keyframes batch-flow {
+  0%   { left: 0; opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+/* First connector: the batch changes from legacy oxide to cloud teal as it crosses */
+@keyframes batch-flow-shift {
+  0%   { left: 0; opacity: 0; background: var(--legacy); }
+  12%  { opacity: 1; background: var(--legacy); }
+  80%  { opacity: 1; background: var(--cloud); }
+  100% { left: calc(100% - 8px); opacity: 0; background: var(--cloud); }
 }
 
 .pipeline__details { border-top: 1px solid var(--rule); }
@@ -392,19 +411,29 @@ main:focus { outline: none; }
   .pipeline__stage--legacy .pipeline__node { padding: 0.55rem 0.5rem 0.55rem 0.6rem; }
   .pipeline__stage--legacy .pipeline__node-name { font-size: 0.875rem; }
   .pipeline__link {
-    width: 2px; height: 2.25rem; margin: var(--space-2) auto var(--space-1);
+    width: 2px; height: 2.5rem; margin: var(--space-2) auto var(--space-1);
     background: linear-gradient(180deg, var(--legacy), var(--cloud));
   }
+  .pipeline__link:nth-of-type(4) { background: var(--cloud); }
   .pipeline__link::after { right: auto; top: auto; bottom: 0; left: 50%; transform: translate(-50%, 0) rotate(135deg); }
-  .pipeline__batch { left: 50%; top: 0; margin: 0 0 0 -4px; }
-  .pipeline__map.is-running .pipeline__batch { animation-name: batch-run-down; }
+  .pipeline__batch::before,
+  .pipeline__batch::after { left: 50%; top: 0; margin: 0 0 0 -3px; animation-name: batch-flow-down; }
+  .pipeline__link:nth-of-type(2) .pipeline__batch::before,
+  .pipeline__link:nth-of-type(2) .pipeline__batch::after { animation-name: batch-flow-down-shift; }
   .pipeline__panel dl { grid-template-columns: 1fr; gap: 0.1rem; }
   .pipeline__panel dd + dt { margin-top: var(--space-3); }
 }
-@keyframes batch-run-down {
-  0%   { opacity: 1; top: 0; background: var(--legacy); }
-  85%  { opacity: 1; background: var(--cloud); }
-  100% { opacity: 0; top: calc(100% - 8px); background: var(--cloud); }
+@keyframes batch-flow-down {
+  0%   { top: 0; opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: calc(100% - 8px); opacity: 0; }
+}
+@keyframes batch-flow-down-shift {
+  0%   { top: 0; opacity: 0; background: var(--legacy); }
+  12%  { opacity: 1; background: var(--legacy); }
+  80%  { opacity: 1; background: var(--cloud); }
+  100% { top: calc(100% - 8px); opacity: 0; background: var(--cloud); }
 }
 
 /* ---------- Shared content patterns ---------- */
@@ -608,6 +637,8 @@ main:focus { outline: none; }
 .interests .section-head { grid-template-columns: 1fr; margin-bottom: var(--space-5); }
 .interests .section-head__no { grid-row: auto; padding-top: 0; }
 .interests__intro { font: 400 var(--step-2)/1.3 var(--font-display); text-wrap: pretty; }
+.plate { margin-top: var(--space-6); max-width: 26rem; border: 1px solid var(--rule-strong); background: #f4f0e5; }
+.plate img { width: 100%; }
 .interests__list { counter-reset: interest; border-top: 1px solid var(--rule-strong); }
 .interests__list li { counter-increment: interest; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
 .interests__list li::before { content: counter(interest, decimal-leading-zero); grid-row: span 2; padding-top: 0.2rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-3); }

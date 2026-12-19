@@ -6,8 +6,6 @@ import { initSkills } from './skills.js';
 import { initCopyEmail } from './copy-email.js';
 import { initContactForm } from './contact.js';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 // Keep the experience duration correct between deploys.
 for (const el of document.querySelectorAll('[data-duration]')) {
   const start = { year: Number(el.dataset.startYear), month: Number(el.dataset.startMonth) };
@@ -18,7 +16,7 @@ initThemeToggle(document.querySelector('[data-theme-toggle]'));
 initActiveNav(document.querySelector('.site-nav'));
 
 const pipeline = document.querySelector('[data-pipeline]');
-if (pipeline) initPipeline(pipeline, { reducedMotion });
+if (pipeline) initPipeline(pipeline);
 
 initSkills(document.querySelector('[data-skills]'));
 initCopyEmail(document.querySelector('[data-copy]'));

@@ -31,7 +31,7 @@ describe('skills linked to evidence', () => {
 describe('pipeline diagram', () => {
   it('shows one description at a time and moves with arrow keys', () => {
     const root = document.querySelector('[data-pipeline]');
-    initPipeline(root, { reducedMotion: true });
+    initPipeline(root);
     const buttons = [...root.querySelectorAll('button.pipeline__node')];
     const visible = () => [...root.querySelectorAll('[data-panel]')].filter((p) => !p.hidden).map((p) => p.dataset.panel);
     expect(buttons.length).toBe(5);

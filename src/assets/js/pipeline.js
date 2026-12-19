@@ -1,7 +1,7 @@
 // Turns the server-rendered pipeline diagram (links + a list of descriptions) into
 // toggle buttons that show one description at a time. Arrow keys move between nodes.
 
-export function initPipeline(root, { reducedMotion = false } = {}) {
+export function initPipeline(root) {
   const map = root.querySelector('.pipeline__map');
   const details = root.querySelector('.pipeline__details');
   const links = [...root.querySelectorAll('a.pipeline__node')];
@@ -30,13 +30,7 @@ export function initPipeline(root, { reducedMotion = false } = {}) {
     if (!button) return;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
     for (const [key, panel] of panels) panel.hidden = key !== id;
-    // Restart the batch animation: the "run" travels up to the selected stage.
     map.dataset.activeStage = button.dataset.stage;
-    if (!reducedMotion) {
-      map.classList.remove('is-running');
-      void map.offsetWidth;
-      map.classList.add('is-running');
-    }
   }
 
   root.addEventListener('click', (event) => {
@@ -60,6 +54,5 @@ export function initPipeline(root, { reducedMotion = false } = {}) {
 
   root.classList.add('is-enhanced');
   select(buttons[0].dataset.node);
-  map.classList.remove('is-running');
   return { select };
 }
