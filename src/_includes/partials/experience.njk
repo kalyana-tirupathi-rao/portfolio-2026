@@ -1,0 +1,42 @@
+{%- from "partials/macros.njk" import sectionHead %}
+<section class="section experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    {{ sectionHead("02", "experience", "Experience") }}
+
+    <div class="track">
+      <h3 class="track__name"><span class="track__dot track__dot--pro" aria-hidden="true"></span>Professional · Data engineering</h3>
+      <ol class="timeline">
+        {%- for job in experience.professional %}
+        <li class="timeline__item" id="exp-{{ job.id }}">
+          <p class="timeline__when"><time>{{ job.start }}</time> – {% if job.current %}<span class="timeline__now">{{ job.end }}</span>{% else %}<time>{{ job.end }}</time>{% endif %}</p>
+          <div class="timeline__body">
+            <h4 class="timeline__role">{{ job.title }}<span class="timeline__org">{{ job.organisation }}</span></h4>
+            <p class="timeline__summary">{{ job.summary }}</p>
+            <ul class="timeline__points">
+              {%- for point in job.points %}
+              <li>{{ point }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+    <div class="track track--academic">
+      <h3 class="track__name"><span class="track__dot" aria-hidden="true"></span>Academic · Machine learning</h3>
+      <p class="track__note">Internships during my studies. This is introductory experience, separate from my professional data engineering work.</p>
+      <ol class="timeline timeline--compact">
+        {%- for item in experience.academic %}
+        <li class="timeline__item" id="exp-{{ item.id }}">
+          <p class="timeline__when">{{ item.period }}</p>
+          <div class="timeline__body">
+            <h4 class="timeline__role">{{ item.title }}<span class="timeline__org">{{ item.organisation }}</span></h4>
+            <p class="timeline__summary">{{ item.summary }}</p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

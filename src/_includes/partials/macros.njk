@@ -1,0 +1,43 @@
+{#- Shared template helpers. -#}
+
+{#- Numbered section heading: the runbook voice used across the page. -#}
+{% macro sectionHead(number, id, title, intro) %}
+<header class="section-head">
+  <p class="section-head__no label"><span aria-hidden="true">{{ number }}</span></p>
+  <h2 class="section-head__title" id="{{ id }}-title">{{ title }}</h2>
+  {%- if intro %}
+  <p class="section-head__intro">{{ intro }}</p>
+  {%- endif %}
+</header>
+{% endmacro %}
+
+{#- Responsive project screenshot. sizes describes the rendered width. -#}
+{% macro screenshot(image, sizes, eager=false) %}
+<img src="/assets/img/{{ image.base }}-{{ image.widths | last }}.webp"
+  srcset="{% for w in image.widths %}/assets/img/{{ image.base }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+  sizes="{{ sizes }}" width="{{ image.width }}" height="{{ image.height }}"
+  alt="{{ image.alt }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+{% endmacro %}
+
+{#- External link that says it opens a new tab. -#}
+{% macro extLink(href, text, context="", class="text-link") %}
+<a class="{{ class }}" href="{{ href }}" target="_blank" rel="noopener">{{ text }}{% if context %}<span class="visually-hidden">: {{ context }}</span>{% endif %}<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-out"></use></svg><span class="visually-hidden"> (opens in a new tab)</span></a>
+{% endmacro %}
+
+{#- Results chart: real text for every value; the bars are decoration. -#}
+{% macro resultsChart(chart, headingLevel=3) %}
+<figure class="chart" aria-labelledby="chart-title-{{ headingLevel }}">
+  <h{{ headingLevel }} class="chart__title" id="chart-title-{{ headingLevel }}">{{ chart.title }}</h{{ headingLevel }}>
+  <ol class="chart__rows">
+    {%- for row in chart.rows %}
+    <li class="chart__row{% if loop.last %} chart__row--final{% endif %}">
+      <span class="chart__label"><strong>{{ row.label }}</strong> <span class="chart__detail">{{ row.detail }}</span></span>
+      <svg class="chart__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="chart__track" width="100" height="4"/><rect class="chart__mid" x="49.85" width="0.3" height="4"/><rect class="chart__fill" width="{{ row.value | pct }}" height="4"/></svg>
+      <span class="chart__value">F1 {{ row.value }}<span class="chart__acc">, accuracy {{ row.accuracy }}</span></span>
+    </li>
+    {%- endfor %}
+  </ol>
+  <div class="chart__axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span></div>
+  <figcaption class="chart__caption">{{ chart.caption }}</figcaption>
+</figure>
+{% endmacro %}

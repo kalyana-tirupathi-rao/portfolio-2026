@@ -1,0 +1,60 @@
+{%- from "partials/macros.njk" import extLink %}
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__intro">
+      <p class="section-head__no label"><span aria-hidden="true">06</span></p>
+      <h2 class="contact__title" id="contact-title">Open to conversations about data engineering roles, research fellowships and collaborations.</h2>
+      <p class="contact__lede">Email is the quickest way to reach me.</p>
+      <div class="copy-email">
+        <a class="copy-email__address" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <button class="copy-email__button" type="button" data-copy="{{ site.email }}" hidden>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+          <span data-copy-label>Copy address</span>
+        </button>
+        <span class="copy-email__status" role="status" data-copy-status></span>
+      </div>
+      <ul class="contact__links">
+        <li>{{ extLink(site.links.linkedin, "LinkedIn") }}</li>
+        <li>{{ extLink(site.links.github, "GitHub") }}</li>
+        <li>{{ extLink(site.links.credly, "Credly") }}</li>
+      </ul>
+      <p class="contact__where">{{ site.location }} · {{ site.languages | join(", ") }}</p>
+    </div>
+
+    <div class="contact__form-wrap">
+      <p class="contact__nojs">The contact form needs JavaScript. Please <a href="mailto:{{ site.email }}">email me</a> instead.</p>
+      <form class="contact-form" id="contact-form" data-contact-form data-endpoint="{{ site.contactEndpoint }}" data-email="{{ site.email }}" novalidate>
+        <h3 class="label">Send a message</h3>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-error">
+          <p class="field__error" id="cf-name-error" data-error-for="name"></p>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-error">
+          <p class="field__error" id="cf-email-error" data-error-for="email"></p>
+        </div>
+        <div class="field">
+          <label for="cf-subject">Subject <span class="field__optional">(optional)</span></label>
+          <input id="cf-subject" name="subject" type="text" maxlength="150">
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="6" maxlength="5000" required aria-describedby="cf-message-hint cf-message-error"></textarea>
+          <p class="field__hint" id="cf-message-hint">At least 10 characters.</p>
+          <p class="field__error" id="cf-message-error" data-error-for="message"></p>
+        </div>
+        <div class="field field--trap" aria-hidden="true">
+          <label for="cf-website">Leave this field empty</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="contact-form__actions">
+          <button class="button button--primary" type="submit" data-submit>Send message</button>
+          <p class="contact-form__privacy">Delivered to my inbox through Google Apps Script. Nothing is stored on this site.</p>
+        </div>
+        <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+      </form>
+    </div>
+  </div>
+</section>

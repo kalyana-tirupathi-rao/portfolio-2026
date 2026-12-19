@@ -1,0 +1,56 @@
+{%- from "partials/macros.njk" import sectionHead, screenshot, extLink, resultsChart %}
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    {{ sectionHead("01", "work", "Selected work", "My professional work is data engineering. The machine learning projects below are personal projects, kept separate.") }}
+
+    {%- for project in projects | where("kind", "professional") %}
+    <article class="case-pro" id="work-{{ project.id }}" aria-labelledby="work-{{ project.id }}-title">
+      <div class="case-pro__lead">
+        <p class="label">Professional · {{ project.context }}</p>
+        <h3 class="case-pro__title" id="work-{{ project.id }}-title">{{ project.title }}</h3>
+        <p class="case-pro__summary">{{ project.summary }}</p>
+        <p class="stamp">{{ project.confidential }}</p>
+        <a class="text-link" href="/projects/{{ project.slug }}/">Read the case study<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <dl class="case-pro__facts">
+        <div><dt>Problem</dt><dd>{{ project.problem }}</dd></div>
+        <div><dt>My part</dt><dd>{{ project.approach | join(" ") }}</dd></div>
+        <div><dt>Outcome</dt><dd>{{ project.result }} {{ project.confidentialityNote }}</dd></div>
+        <div><dt>Stack</dt><dd><ul class="inline-list">{% for t in project.tech %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+      </dl>
+    </article>
+    {%- endfor %}
+
+    <div class="work__personal">
+      <h3 class="work__subhead"><span class="label">Personal projects</span> Machine learning, outside my professional role</h3>
+      {%- for project in projects | where("kind", "personal") %}
+      <article class="case-row{% if loop.index is even %} case-row--flip{% endif %}" id="work-{{ project.id }}" aria-labelledby="work-{{ project.id }}-title">
+        {%- if project.image %}
+        <a class="case-row__shot" href="/projects/{{ project.slug }}/" tabindex="-1" aria-hidden="true">
+          {{ screenshot(project.image, "(min-width: 60rem) 26rem, (min-width: 40rem) 40vw, 100vw") }}
+        </a>
+        {%- endif %}
+        <div class="case-row__body">
+          <p class="label">{{ project.context }}</p>
+          <h4 class="case-row__title" id="work-{{ project.id }}-title"><a href="/projects/{{ project.slug }}/">{{ project.title }}</a></h4>
+          <p class="case-row__summary">{{ project.summary }}</p>
+          {%- if project.chart %}
+          {{ resultsChart(project.chart, 5) }}
+          {%- else %}
+          <p class="case-row__result">{{ project.result }}</p>
+          {%- endif %}
+          {%- if project.attribution %}
+          <p class="case-row__credit">{{ project.attribution }}</p>
+          {%- endif %}
+          <ul class="inline-list case-row__tech">{% for t in project.tech %}<li>{{ t }}</li>{% endfor %}</ul>
+          <p class="case-row__links">
+            <a class="button" href="/projects/{{ project.slug }}/">Case study<span class="visually-hidden">: {{ project.title }}</span></a>
+            {%- if project.demo %}{{ extLink(project.demo, "Live demo", project.title) }}{% endif %}
+            {%- if project.code %}{{ extLink(project.code, "Code", project.title) }}{% endif %}
+          </p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

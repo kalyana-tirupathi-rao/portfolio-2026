@@ -1,0 +1,39 @@
+{%- from "partials/macros.njk" import sectionHead %}
+{#- Without JavaScript each skill lists where it was used.
+    With JavaScript (skills.js) the skills become toggles that light up the matching jobs and projects. -#}
+<section class="section skills" id="skills" aria-labelledby="skills-title" data-skills>
+  <div class="wrap">
+    {{ sectionHead("03", "skills", "Skills, with evidence", "Every skill here points to a job or project where I used it. Select one to see where.") }}
+
+    <div class="skills__grid">
+      <div class="skills__groups">
+        {%- for group in skills.groups %}
+        <div class="skill-group skill-group--{{ group.level }}">
+          <h3 class="skill-group__name">{{ group.name }} <span class="skill-group__level">{{ group.levelLabel }}</span></h3>
+          <ul class="skill-list">
+            {%- for skill in group.skills %}
+            <li class="skill" data-evidence="{{ skill.evidence | spaced }}">
+              <span class="skill__name">{{ skill.name }}</span>
+              <span class="skill__where">: {% for id in skill.evidence %}{{ skills.evidence[id].label }}{% if not loop.last %}; {% endif %}{% endfor %}</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+
+      <aside class="evidence" aria-labelledby="evidence-title">
+        <h3 class="evidence__title label" id="evidence-title">Where it was used</h3>
+        <p class="evidence__status" data-evidence-status aria-live="polite">Jobs and projects referenced above.</p>
+        <ul class="evidence__list">
+          {%- for id, item in skills.evidence %}
+          <li class="evidence__item" data-evidence-id="{{ id }}">
+            <a href="{{ item.href }}">{{ item.label }}</a>
+            <span class="evidence__kind">{{ item.kind }}</span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

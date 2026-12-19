@@ -17,6 +17,7 @@
   <meta name="color-scheme" content="light dark">
   <script>{% include "partials/theme-init.js" %}</script>
   <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -31,7 +32,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ site.name }}, {{ site.role }}: moving enterprise data workflows from legacy platforms to Azure.">
   <meta name="twitter:card" content="summary_large_image">
-  {%- block head %}{% endblock %}
+  {%- if jsonLd == "person" %}
+  <script type="application/ld+json">{% include "partials/person.njk" %}</script>
+  {%- endif %}
   <script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>

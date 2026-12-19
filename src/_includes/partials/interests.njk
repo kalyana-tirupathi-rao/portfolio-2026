@@ -1,0 +1,17 @@
+{%- from "partials/macros.njk" import sectionHead %}
+<section class="section interests" id="interests" aria-labelledby="interests-title">
+  <div class="wrap interests__grid">
+    <div class="interests__lead">
+      {{ sectionHead("05", "interests", "What I want to study next") }}
+      <p class="interests__intro">{{ interests.intro }}</p>
+    </div>
+    <div>
+      <ol class="interests__list">
+        {%- for item in interests.items %}
+        <li><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
+        {%- endfor %}
+      </ol>
+      <p class="interests__note">{{ interests.note }}</p>
+    </div>
+  </div>
+</section>

@@ -8,6 +8,9 @@ export default function (eleventyConfig) {
   // Absolute URL for canonical links and social metadata
   eleventyConfig.addFilter('absolute', (path, base) => new URL(path, base).href);
 
+  // Items whose key equals value (Nunjucks' selectattr only tests truthiness)
+  eleventyConfig.addFilter('where', (list, key, value) => (list || []).filter((item) => item[key] === value));
+
   // Space-separated list for data attributes
   eleventyConfig.addFilter('spaced', (list) => (list || []).join(' '));
 

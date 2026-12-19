@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.name | dump | safe }},
+  "url": {{ (site.url + "/") | dump | safe }},
+  "image": {{ ("/assets/img/portrait-192.jpg" | absolute(site.url)) | dump | safe }},
+  "jobTitle": {{ site.role | dump | safe }},
+  "worksFor": { "@type": "Organization", "name": {{ site.employer | dump | safe }} },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ education[1].institution | dump | safe }} },
+  "address": { "@type": "PostalAddress", "addressLocality": "Kakinada", "addressCountry": "IN" },
+  "knowsAbout": ["Azure Databricks", "Azure Data Factory", "PySpark", "Spark SQL", "Python", "ETL development", "Cloud data migration", "Teradata", "Informatica", "Control-M"],
+  "knowsLanguage": {{ site.languages | dump | safe }},
+  "sameAs": [{{ site.links.linkedin | dump | safe }}, {{ site.links.github | dump | safe }}, {{ site.links.credly | dump | safe }}]
+}
