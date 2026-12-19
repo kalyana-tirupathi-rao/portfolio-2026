@@ -5,7 +5,7 @@
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve",
-    "lint": "eslint . && html-validate \"_site/**/*.html\"",
+    "lint": "eslint . apps-script/Code.gs && html-validate \"_site/**/*.html\"",
     "test": "eleventy --quiet && vitest --run",
     "check": "npm run lint && npm test"
   },
