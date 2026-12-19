@@ -99,12 +99,30 @@ describe('search and social', () => {
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
   });
 
-  it('describes the person in structured data', () => {
+  it('describes the person and the website in structured data', () => {
     const ld = JSON.parse(loadPage('/').querySelector('script[type="application/ld+json"]').textContent);
-    expect(ld['@type']).toBe('Person');
-    expect(ld.name).toBe('Kalyana Tirupathi Rao');
-    expect(ld.worksFor.name).toBe('Cliff IT Solutions');
-    expect(ld.sameAs).toContain('https://in.linkedin.com/in/kalyana-tirupathi-rao');
+    const person = ld['@graph'].find((n) => n['@type'] === 'Person');
+    const website = ld['@graph'].find((n) => n['@type'] === 'WebSite');
+    expect(person.name).toBe('Kalyana Tirupathi Rao');
+    expect(person.alternateName).toContain('KTR Data');
+    expect(person.url).toBe('https://www.ktrdata.in/');
+    expect(person.worksFor.name).toBe('Cliff IT Solutions');
+    expect(person.sameAs).toContain('https://in.linkedin.com/in/kalyana-tirupathi-rao');
+    expect(website.name).toBe('KTR Data');
+    expect(website.alternateName).toContain('Kalyana Tirupathi Rao');
+    expect(website.url).toBe('https://www.ktrdata.in/');
+    expect(website.publisher['@id']).toBe(person['@id']);
+  });
+
+  it('leads the homepage title with the name and brand, with matching social tags', () => {
+    const doc = loadPage('/');
+    expect(doc.title).toMatch(/^Kalyana Tirupathi Rao \| KTR Data/);
+    expect(doc.querySelectorAll('h1').length).toBe(1);
+    expect(doc.querySelector('h1').textContent).toContain('Kalyana Tirupathi Rao');
+    expect(doc.querySelector('meta[property="og:title"]').content).toBe(doc.title);
+    expect(doc.querySelector('meta[name="twitter:title"]').content).toBe(doc.title);
+    expect(doc.querySelector('meta[name="twitter:description"]').content).toBe(doc.querySelector('meta[name="description"]').content);
+    expect(doc.querySelector('meta[property="og:url"]').content).toBe('https://www.ktrdata.in/');
   });
 
   it('keeps the 404 page out of search and lists real pages in the sitemap', () => {

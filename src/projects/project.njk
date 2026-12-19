@@ -8,7 +8,7 @@ permalink: "projects/{{ project.slug }}/"
 navSection: work
 ogType: article
 eleventyComputed:
-  title: "{{ project.title }} · Case study · {{ site.name }}"
+  title: "{{ project.title }} · Case study · {{ site.name }} | {{ site.brand }}"
   description: "{{ project.summary }}"
 ---
 {%- from "partials/macros.njk" import screenshot, extLink, resultsChart %}

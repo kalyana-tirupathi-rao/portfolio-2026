@@ -8,9 +8,10 @@
   {%- set canonical = page.url | absolute(site.url) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
-  <link rel="canonical" href="{{ canonical }}">
   {%- if noindex %}
   <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ canonical }}">
   {%- endif %}
   <meta name="theme-color" content="{{ site.themeColor.light }}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="{{ site.themeColor.dark }}" media="(prefers-color-scheme: dark)">
@@ -25,15 +26,19 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <meta property="og:type" content="{{ ogType or 'website' }}">
-  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:site_name" content="{{ site.brand }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{{ '/assets/img/og.png' | absolute(site.url) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ site.name }}, {{ site.role }}: moving enterprise data workflows from legacy platforms to Azure.">
+  <meta property="og:image:alt" content="{{ site.name }} ({{ site.brand }}), {{ site.role }}: moving enterprise data workflows from legacy platforms to Azure.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="{{ '/assets/img/og.png' | absolute(site.url) }}">
+  <meta name="twitter:image:alt" content="{{ site.name }}, {{ site.role }}: moving enterprise data workflows from legacy platforms to Azure.">
   {%- if jsonLd == "person" %}
   <script type="application/ld+json">{% include "partials/person.njk" %}</script>
   {%- endif %}

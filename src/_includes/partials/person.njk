@@ -1,14 +1,33 @@
+{%- set home = site.url + "/" -%}
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": {{ site.name | dump | safe }},
-  "url": {{ (site.url + "/") | dump | safe }},
-  "image": {{ ("/assets/img/portrait-1200.jpg" | absolute(site.url)) | dump | safe }},
-  "jobTitle": {{ site.role | dump | safe }},
-  "worksFor": { "@type": "Organization", "name": {{ site.employer | dump | safe }} },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ education[1].institution | dump | safe }} },
-  "address": { "@type": "PostalAddress", "addressLocality": "Kakinada", "addressCountry": "IN" },
-  "knowsAbout": ["Azure Databricks", "Azure Data Factory", "PySpark", "Spark SQL", "Python", "ETL development", "Cloud data migration", "Teradata", "Informatica", "Control-M"],
-  "knowsLanguage": {{ site.languages | dump | safe }},
-  "sameAs": [{{ site.links.linkedin | dump | safe }}, {{ site.links.github | dump | safe }}, {{ site.links.credly | dump | safe }}]
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ (home + "#person") | dump | safe }},
+      "name": {{ site.name | dump | safe }},
+      "alternateName": [{{ site.brand | dump | safe }}, {{ site.initials | dump | safe }}],
+      "url": {{ home | dump | safe }},
+      "image": {{ ("/assets/img/portrait-1200.jpg" | absolute(site.url)) | dump | safe }},
+      "description": {{ site.description | dump | safe }},
+      "jobTitle": {{ site.role | dump | safe }},
+      "worksFor": { "@type": "Organization", "name": {{ site.employer | dump | safe }} },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ education[1].institution | dump | safe }} },
+      "address": { "@type": "PostalAddress", "addressLocality": "Kakinada", "addressCountry": "IN" },
+      "knowsAbout": ["Azure Databricks", "Azure Data Factory", "PySpark", "Spark SQL", "Python", "ETL development", "Cloud data migration", "Teradata", "Informatica", "Control-M"],
+      "knowsLanguage": {{ site.languages | dump | safe }},
+      "sameAs": [{{ site.links.linkedin | dump | safe }}, {{ site.links.github | dump | safe }}, {{ site.links.credly | dump | safe }}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ (home + "#website") | dump | safe }},
+      "name": {{ site.brand | dump | safe }},
+      "alternateName": ["ktrdata.in", {{ site.name | dump | safe }}],
+      "url": {{ home | dump | safe }},
+      "description": {{ site.description | dump | safe }},
+      "inLanguage": "en-GB",
+      "author": { "@id": {{ (home + "#person") | dump | safe }} },
+      "publisher": { "@id": {{ (home + "#person") | dump | safe }} }
+    }
+  ]
 }
