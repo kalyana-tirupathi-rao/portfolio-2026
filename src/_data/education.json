@@ -1,0 +1,18 @@
+[
+  {
+    "degree": "M.Tech in Data Science",
+    "institution": "Kakinada Institute of Engineering and Technology, affiliated with JNTUK",
+    "status": "In progress",
+    "current": true,
+    "year": "Expected 2027",
+    "grade": null
+  },
+  {
+    "degree": "B.Tech in Data Science",
+    "institution": "Kakinada Institute of Engineering and Technology, affiliated with JNTUK",
+    "status": "Completed",
+    "current": false,
+    "year": "Graduated 2025",
+    "grade": "CGPA 7.2/10"
+  }
+]

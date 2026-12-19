@@ -1,0 +1,35 @@
+{
+  "professional": [
+    {
+      "id": "cliff",
+      "title": "Data Engineer",
+      "organisation": "Cliff IT Solutions",
+      "start": "Apr 2025",
+      "end": "Present",
+      "current": true,
+      "summary": "Developing Azure-based ETL pipelines on a legacy-to-cloud data replatforming initiative.",
+      "points": [
+        "Migrate data transformation workflows involving Teradata, Informatica and Control-M to Azure.",
+        "Implement transformations with PySpark, Spark SQL and Python in Azure Databricks notebooks.",
+        "Build data pipelines in Azure Data Factory.",
+        "Deliver within the project's existing solution architecture and its Azure DevOps workflow."
+      ]
+    }
+  ],
+  "academic": [
+    {
+      "id": "iiit",
+      "title": "Data Science and Machine Learning Internship",
+      "organisation": "IIIT Hyderabad",
+      "period": "Approx. 3 months · During B.Tech",
+      "summary": "Introductory practical experience in machine learning and data science."
+    },
+    {
+      "id": "edureka",
+      "title": "Data Science and Machine Learning Internship",
+      "organisation": "Edureka",
+      "period": "Approx. 6 months",
+      "summary": "Introductory practical experience in data science and machine learning."
+    }
+  ]
+}

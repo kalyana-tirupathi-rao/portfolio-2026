@@ -1,0 +1,20 @@
+{
+  "url": "https://www.ktrdata.in",
+  "name": "Kalyana Tirupathi Rao",
+  "initials": "KTR",
+  "role": "Azure Data Engineer",
+  "employer": "Cliff IT Solutions",
+  "careerStart": { "year": 2025, "month": 4, "label": "April 2025" },
+  "location": "Kakinada, India",
+  "languages": ["English", "Telugu", "Hindi"],
+  "email": "kalyanatirupathirao@gmail.com",
+  "links": {
+    "linkedin": "https://in.linkedin.com/in/kalyana-tirupathi-rao",
+    "github": "https://github.com/kalyana-tirupathi-rao",
+    "credly": "https://www.credly.com/users/kalyana-tirupathi-rao/badges"
+  },
+  "contactEndpoint": "https://script.google.com/macros/s/AKfycbxJGB7BMncNepQ2pcAg-klmcJ8v547J1cwJa2euCfD-mvrIEZ604CBNbYwkCEHDocOV0Q/exec",
+  "resumePdf": null,
+  "description": "Kalyana Tirupathi Rao is an Azure Data Engineer at Cliff IT Solutions, migrating Teradata, Informatica and Control-M workflows to Azure Databricks and Data Factory, and an M.Tech Data Science candidate.",
+  "themeColor": { "light": "#f3f0e8", "dark": "#141517" }
+}

@@ -1,0 +1,53 @@
+{
+  "evidence": {
+    "cliff": { "label": "Data Engineer, Cliff IT Solutions", "href": "#exp-cliff" },
+    "azure-etl": { "label": "Legacy-to-Azure ETL Replatforming", "href": "/projects/azure-etl-replatforming/" },
+    "feedback-analyser": { "label": "Customer Feedback Analyser", "href": "/projects/customer-feedback-analyser/" },
+    "emotion-recognition": { "label": "Facial Emotion Recognition", "href": "/projects/facial-emotion-recognition/" },
+    "iiit": { "label": "Internship, IIIT Hyderabad", "href": "#exp-iiit" },
+    "edureka": { "label": "Internship, Edureka", "href": "#exp-edureka" }
+  },
+  "groups": [
+    {
+      "name": "Data engineering",
+      "level": "professional",
+      "levelLabel": "Used in professional work",
+      "skills": [
+        { "name": "Python", "evidence": ["cliff", "azure-etl", "feedback-analyser", "emotion-recognition"] },
+        { "name": "PySpark", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Spark SQL", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Azure Databricks", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Azure Data Factory", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Azure DevOps", "evidence": ["cliff", "azure-etl"] },
+        { "name": "ETL development", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Cloud migration", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Teradata", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Informatica", "evidence": ["cliff", "azure-etl"] },
+        { "name": "Control-M", "evidence": ["cliff", "azure-etl"] }
+      ]
+    },
+    {
+      "name": "Machine learning",
+      "level": "project",
+      "levelLabel": "Used in personal projects",
+      "skills": [
+        { "name": "scikit-learn", "evidence": ["feedback-analyser"] },
+        { "name": "imbalanced-learn (SMOTE)", "evidence": ["feedback-analyser"] },
+        { "name": "NLP (TF-IDF)", "evidence": ["feedback-analyser"] },
+        { "name": "SHAP and LIME", "evidence": ["feedback-analyser"] },
+        { "name": "OpenCV", "evidence": ["emotion-recognition"] },
+        { "name": "ONNX Runtime", "evidence": ["emotion-recognition"] },
+        { "name": "Streamlit", "evidence": ["feedback-analyser", "emotion-recognition"] }
+      ]
+    },
+    {
+      "name": "Foundations",
+      "level": "academic",
+      "levelLabel": "Academic or introductory",
+      "skills": [
+        { "name": "Machine learning concepts", "evidence": ["iiit", "edureka"] },
+        { "name": "Data science", "evidence": ["iiit", "edureka"] }
+      ]
+    }
+  ]
+}

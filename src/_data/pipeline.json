@@ -1,0 +1,60 @@
+{
+  "label": "Illustrative, not the client's architecture",
+  "caption": "How the replatforming work fits together. Select a stage to see what it does and how I use it.",
+  "footnote": "Delivered through an Azure DevOps workflow, within the project's existing solution architecture.",
+  "stages": [
+    {
+      "name": "Legacy",
+      "role": "legacy",
+      "nodes": [
+        {
+          "id": "teradata",
+          "name": "Teradata",
+          "kind": "Data warehouse",
+          "what": "An enterprise data warehouse that stores data and runs SQL-based transformations.",
+          "how": "Some of the transformation workflows assigned to me involve Teradata. I re-implement that logic on Azure."
+        },
+        {
+          "id": "informatica",
+          "name": "Informatica",
+          "kind": "ETL tool",
+          "what": "An ETL tool in which data transformation workflows are designed and run.",
+          "how": "Workflows built in Informatica are among those being moved. I rebuild assigned ones as Azure pipelines and notebooks."
+        },
+        {
+          "id": "controlm",
+          "name": "Control-M",
+          "kind": "Job scheduler",
+          "what": "A workload automation tool that schedules batch jobs and manages the dependencies between them.",
+          "how": "Control-M is part of the legacy tooling the initiative moves away from, alongside Teradata and Informatica."
+        }
+      ]
+    },
+    {
+      "name": "Orchestrate",
+      "role": "cloud",
+      "nodes": [
+        {
+          "id": "adf",
+          "name": "Azure Data Factory",
+          "kind": "Pipeline orchestration",
+          "what": "Azure's service for building pipelines that move data and trigger processing steps.",
+          "how": "I build data pipelines in Azure Data Factory as part of the replatforming."
+        }
+      ]
+    },
+    {
+      "name": "Transform",
+      "role": "cloud",
+      "nodes": [
+        {
+          "id": "databricks",
+          "name": "Azure Databricks",
+          "kind": "PySpark · Spark SQL",
+          "what": "A Spark-based platform where data transformations run in notebooks at scale.",
+          "how": "I implement transformations in Databricks notebooks using PySpark, Spark SQL and Python."
+        }
+      ]
+    }
+  ]
+}

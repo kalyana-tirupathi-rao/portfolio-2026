@@ -1,0 +1,11 @@
+{
+  "intro": "Building data pipelines has shown me how much any downstream system, including an AI system, depends on the data and processes beneath it. I want to study these questions more rigorously, building on my M.Tech coursework and independent reading.",
+  "items": [
+    { "title": "Data quality and trustworthy AI", "text": "How missing, stale or skewed data carries through a pipeline and into what a model learns." },
+    { "title": "Reliability and evaluation", "text": "How AI systems are tested and measured, and how we can tell when their outputs can be relied on." },
+    { "title": "Technical foundations of AI", "text": "How modern machine learning systems work, from the data they learn from to the behaviour they produce." },
+    { "title": "Responsible AI development", "text": "The practices and governance that help AI systems be developed safely and accountably." },
+    { "title": "Machine learning and predictive modelling", "text": "Deepening the introductory experience I gained through internships, coursework and personal projects." }
+  ],
+  "note": "My professional experience is in data engineering. My machine learning experience is academic and project-based, and I am at the start of exploring AI research."
+}

@@ -1,0 +1,38 @@
+{
+  "note": "Training and course-completion badges, each verifiable on Credly. The AWS Academy items are training badges, not AWS professional certifications.",
+  "badges": [
+    {
+      "name": "AWS Academy Graduate – Data Engineering",
+      "issuer": "Amazon Web Services Training and Certification",
+      "type": "Training badge",
+      "date": "Dec 2024",
+      "verify": "https://www.credly.com/badges/a2ee3940-2a30-41f7-bf96-5ebccd659cfc"
+    },
+    {
+      "name": "AWS Academy Graduate – Cloud Foundations",
+      "issuer": "Amazon Web Services Training and Certification",
+      "type": "Training badge",
+      "date": "Dec 2024",
+      "verify": "https://www.credly.com/badges/d9275331-27ee-4e2a-8d1e-94da6a5f9d74"
+    },
+    {
+      "name": "Data Fundamentals",
+      "issuer": "IBM SkillsBuild",
+      "type": "Course badge",
+      "date": "Nov 2023",
+      "verify": "https://www.credly.com/badges/87dda7f1-17da-4b70-9e3a-646ba2efccd8"
+    },
+    {
+      "name": "Introduction to Data Science",
+      "issuer": "Cisco",
+      "type": "Course badge",
+      "date": "Jun 2023",
+      "verify": "https://www.credly.com/badges/2679b0ad-4fa9-49f4-9a8c-2cdf8d6af53f"
+    }
+  ],
+  "courses": [
+    { "name": "Python Data Structures and Algorithms", "issuer": "LinkedIn Learning", "type": "Course completion", "date": "Aug 2023" },
+    { "name": "Ethics in the Age of Generative AI", "issuer": "LinkedIn Learning", "type": "Course completion", "date": "Jul 2023" },
+    { "name": "What Is Generative AI?", "issuer": "LinkedIn Learning", "type": "Course completion", "date": "Jul 2023" }
+  ]
+}

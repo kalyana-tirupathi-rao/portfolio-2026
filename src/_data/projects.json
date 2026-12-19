@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "azure-etl-replatforming",
+    "id": "azure-etl",
+    "kind": "professional",
+    "title": "Legacy-to-Azure ETL Replatforming",
+    "context": "Cliff IT Solutions · 2025 – Present",
+    "confidential": "Confidential client engagement",
+    "summary": "Re-implementing an enterprise's legacy data transformation workflows as Azure pipelines and Databricks notebooks.",
+    "problem": "An enterprise's data transformation workflows ran on legacy tooling (Teradata, Informatica and Control-M) and needed to move to Azure as part of a wider replatforming initiative.",
+    "approach": [
+      "I develop ETL pipelines that re-implement assigned transformation workflows on Azure.",
+      "Transformations are written in PySpark, Spark SQL and Python in Azure Databricks notebooks.",
+      "Pipelines are built in Azure Data Factory.",
+      "I work within the project's existing solution architecture and its Azure DevOps development workflow."
+    ],
+    "result": "My pipelines contribute to moving transformation workflows off legacy tooling and onto the Azure data platform; the initiative is ongoing.",
+    "confidentialityNote": "Client identity, datasets, code and quantitative results are not shared because the work is confidential.",
+    "limitations": [],
+    "tech": ["Azure Databricks", "Azure Data Factory", "PySpark", "Spark SQL", "Python", "Azure DevOps", "Teradata", "Informatica", "Control-M"],
+    "demo": null,
+    "code": null,
+    "image": null
+  },
+  {
+    "slug": "customer-feedback-analyser",
+    "id": "feedback-analyser",
+    "kind": "personal",
+    "title": "Customer Feedback Analyser",
+    "context": "Personal project · 2026",
+    "summary": "An NLP model that reads a clothing review and predicts whether the customer would recommend the product, built to catch the minority of unhappy customers and explain each prediction.",
+    "problem": "A store receives more reviews than anyone can read, and only about 18% of customers say they would not recommend what they bought. A model that simply predicts \"recommended\" scores well on accuracy while missing most of the unhappy customers a business most needs to act on.",
+    "approach": [
+      "TF-IDF features from each review's title and text, on a public dataset of 23,486 women's clothing reviews.",
+      "SMOTE class balancing applied inside each cross-validation fold, so synthetic examples never leak into validation data.",
+      "Naive Bayes, Logistic Regression and Random Forest, tuned on macro F1 rather than accuracy.",
+      "Decision thresholds tuned on out-of-fold training predictions; the 7,751-review test set was used only for the final report.",
+      "SHAP for overall word importance and LIME for individual predictions; deployed as a Streamlit app."
+    ],
+    "result": "On 7,751 held-out reviews the final model reaches 88% accuracy, and the F1 score for unhappy customers improved from 0.59 to 0.68 over the repaired baseline without losing accuracy.",
+    "chart": {
+      "title": "F1 score for unhappy customers, by version",
+      "caption": "Best model at each stage, measured on the same 7,751 held-out reviews. Higher is better; the axis runs from 0 to 1.",
+      "rows": [
+        { "label": "Baseline", "detail": "Original approach", "value": 0.59, "accuracy": "88%" },
+        { "label": "+ SMOTE", "detail": "Balanced training classes", "value": 0.63, "accuracy": "84%" },
+        { "label": "Final", "detail": "+ F1 tuning, thresholds, review titles", "value": 0.68, "accuracy": "88%" }
+      ]
+    },
+    "limitations": [
+      "About one in three reviews the final model flags as unhappy is actually from a happy customer (precision 68%).",
+      "Trained and tested on one store's clothing reviews only; performance on other products or stores is unknown.",
+      "TF-IDF ignores word order, so negation and sarcasm can be misread.",
+      "Random Forest results vary slightly between runs because its trees are randomised."
+    ],
+    "tech": ["Python", "scikit-learn", "imbalanced-learn", "NLP", "SHAP", "LIME", "Streamlit"],
+    "demo": "https://clothing-review-analyser.streamlit.app/",
+    "code": "https://github.com/kalyana-tirupathi-rao/clothing-review-analyser",
+    "image": {
+      "base": "feedback-demo",
+      "widths": [480, 744],
+      "width": 744,
+      "height": 1460,
+      "alt": "The live demo classifying the review “Disappointed. The material is scratchy and it runs very small…” as would not recommend, 88% likelihood of being unhappy, with a chart of the words that drove the prediction: Disappointed, looked and returning push towards not recommend.",
+      "credit": null
+    }
+  },
+  {
+    "slug": "facial-emotion-recognition",
+    "id": "emotion-recognition",
+    "kind": "personal",
+    "title": "Facial Emotion Recognition",
+    "context": "Personal project · 2026 · Adapted from open source",
+    "summary": "Detects faces in photos, webcam streams or video and classifies each into one of seven emotions.",
+    "problem": "An open-source real-time emotion app needed the full TensorFlow framework to run, had no web demo, and had bugs that could crash it or silently skip faces.",
+    "attribution": "Adapted from Peter Cunha's open-source Emotion app and the pretrained mini-Xception model by Octavio Arriaga et al., trained on FER-2013. Both are MIT-licensed and credited in the repository.",
+    "approach": [
+      "Rewrote the app as a small reusable module that runs on current Python and libraries.",
+      "Converted the pretrained Keras model to ONNX, so it runs with the lightweight ONNX Runtime instead of TensorFlow.",
+      "Fixed bugs in the original script: the webcam was opened twice, it crashed at the end of a video, and faces near the image edge were skipped.",
+      "Built a Streamlit web demo: upload or take a photo and see every face labelled, with per-emotion probabilities."
+    ],
+    "result": "The 236 KB ONNX model gives the same predictions as the original on all 327 faces in a test video, and the demo runs without TensorFlow. The original authors report 66% test accuracy on FER-2013; that figure is theirs, not a result of my work.",
+    "limitations": [
+      "Accuracy is moderate. In the screenshot of a posed crew portrait, one face is labelled angry (45%) and one sad (56%).",
+      "The Haar-cascade face detector works best on clear, front-facing faces.",
+      "FER-2013 is not balanced across ages, ethnicities and lighting, so accuracy can vary between groups of people. This is a learning project, not a tool for making decisions about people."
+    ],
+    "tech": ["Python", "OpenCV", "ONNX Runtime", "CNN", "Computer Vision", "Streamlit"],
+    "demo": "https://facials-emotion-recognition.streamlit.app/",
+    "code": "https://github.com/kalyana-tirupathi-rao/facial-emotion-recognition",
+    "image": {
+      "base": "emotion-demo",
+      "widths": [480, 740],
+      "width": 740,
+      "height": 890,
+      "alt": "The live demo after uploading a photo of eight astronauts: each face has a coloured box and label, mostly happy with confidences from 48% to 93%, one neutral, one sad and one angry (45%).",
+      "credit": "Photo: NASA, Expedition 65 crew portrait, public domain."
+    }
+  }
+]
