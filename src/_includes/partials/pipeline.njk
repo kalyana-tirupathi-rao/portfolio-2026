@@ -1,0 +1,47 @@
+{#- Interactive migration diagram. Content: src/_data/pipeline.json.
+    Without JavaScript: each node links to its description and every description is listed.
+    With JavaScript (pipeline.js): the nodes become a tab list and one description shows at a time. -#}
+<figure class="pipeline" data-pipeline aria-labelledby="pipeline-title">
+  <div class="pipeline__head">
+    <p id="pipeline-title" class="label">Migration path</p>
+    <p class="pipeline__flag">{{ pipeline.label }}</p>
+  </div>
+
+  <div class="pipeline__map" data-active-stage="0">
+    {%- for stage in pipeline.stages %}
+    {%- set stageIndex = loop.index0 %}
+    <div class="pipeline__stage pipeline__stage--{{ stage.role }}" data-stage="{{ loop.index0 }}">
+      <p class="pipeline__stage-name"><span aria-hidden="true">{{ loop.index }}</span> {{ stage.name }}</p>
+      <ul class="pipeline__nodes" data-pipeline-list>
+        {%- for node in stage.nodes %}
+        <li>
+          <a class="pipeline__node" href="#pl-{{ node.id }}" id="pl-tab-{{ node.id }}" data-node="{{ node.id }}" data-stage="{{ stageIndex }}">
+            <span class="pipeline__node-name">{{ node.name }}</span>
+            <span class="pipeline__node-kind">{{ node.kind }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- if not loop.last %}
+    <div class="pipeline__link" aria-hidden="true"><span class="pipeline__batch"></span></div>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
+  <div class="pipeline__details">
+    {%- for stage in pipeline.stages %}{% for node in stage.nodes %}
+    <section class="pipeline__panel pipeline__panel--{{ stage.role }}" id="pl-{{ node.id }}" aria-labelledby="pl-h-{{ node.id }}" data-panel="{{ node.id }}">
+      <h2 class="pipeline__panel-title" id="pl-h-{{ node.id }}">{{ node.name }} <span class="pipeline__panel-kind">{{ stage.name }} · {{ node.kind }}</span></h2>
+      <dl>
+        <dt>What it does</dt>
+        <dd>{{ node.what }}</dd>
+        <dt>How I use it</dt>
+        <dd>{{ node.how }}</dd>
+      </dl>
+    </section>
+    {%- endfor %}{% endfor %}
+  </div>
+
+  <figcaption class="pipeline__caption">{{ pipeline.caption }} {{ pipeline.footnote }}</figcaption>
+</figure>

@@ -1,0 +1,40 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__id">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/portrait-96.webp 1x, /assets/img/portrait-192.webp 2x">
+          <img class="hero__portrait" src="/assets/img/portrait-96.jpg" srcset="/assets/img/portrait-192.jpg 2x" width="48" height="48" alt="">
+        </picture>
+        <span class="label">{{ site.role }} · {{ site.employer }}</span>
+      </p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__name">{{ site.name }}</span>
+        <span class="hero__statement">I move enterprise data workflows off <em class="t-legacy">legacy platforms</em> and onto <em class="t-cloud">Azure</em>.</span>
+      </h1>
+      <p class="hero__lede">
+        Since {{ site.careerStart.label }} I have built ETL pipelines that re-implement Teradata, Informatica and Control-M workflows in Azure Databricks and Data Factory, using PySpark, Spark SQL and Python. Alongside that work I am studying for an M.Tech in Data Science, expected in 2027.
+      </p>
+      <dl class="ledger">
+        <div class="ledger__row">
+          <dt>Experience</dt>
+          <dd><span data-duration data-start-year="{{ site.careerStart.year }}" data-start-month="{{ site.careerStart.month }}">{{ build.experienceText }}</span> in data engineering, since {{ site.careerStart.label }}</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Platform</dt>
+          <dd>Azure Databricks, Azure Data Factory, Azure DevOps</dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Study</dt>
+          <dd>M.Tech, Data Science, in progress; B.Tech, Data Science, 2025</dd>
+        </div>
+      </dl>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#contact">Get in touch</a>
+        <a class="button" href="#work">See the work</a>
+        <a class="text-link" href="{{ site.links.linkedin }}" target="_blank" rel="noopener">LinkedIn{% icon "arrow-out" %}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    {% include "partials/pipeline.njk" %}
+  </div>
+</section>
