@@ -23,7 +23,7 @@
     "credly": "https://www.credly.com/users/kalyana-tirupathi-rao/badges"
   },
   "contactEndpoint": "https://script.google.com/macros/s/AKfycbxJGB7BMncNepQ2pcAg-klmcJ8v547J1cwJa2euCfD-mvrIEZ604CBNbYwkCEHDocOV0Q/exec",
-  "resumePdf": null,
+  "resumePdf": "/assets/docs/Kalyana_Tirupathi_Rao_Resume.pdf",
   "description": "Kalyana Tirupathi Rao (KTR Data) is an Azure Data Engineer migrating Teradata, Informatica and Control-M workflows to Azure Databricks. Projects and case studies.",
   "themeColor": {
     "light": "#f3f0e8",

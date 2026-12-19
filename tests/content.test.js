@@ -87,10 +87,6 @@ describe('content accuracy', () => {
     }
   });
 
-  it('leaves the résumé button out until a PDF is provided', () => {
-    expect(readJson('src/_data/site.json').resumePdf).toBeNull();
-    expect(home.querySelector('a[href$=".pdf"]')).toBeNull();
-  });
 });
 
 describe('links', () => {

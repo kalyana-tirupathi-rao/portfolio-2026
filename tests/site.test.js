@@ -27,6 +27,17 @@ describe('pages', () => {
     expect(descriptions.size).toBe(PAGES.length);
   });
 
+  it('links the résumé PDF from the hero and contact sections', () => {
+    const { resumePdf } = readJson('src/_data/site.json');
+    const doc = loadPage('/');
+    const links = [...doc.querySelectorAll(`a[href="${resumePdf}"]`)];
+    expect(links.length).toBe(2);
+    for (const a of links) expect(a.hasAttribute('download')).toBe(true);
+    const file = resolve(site, resumePdf.slice(1));
+    expect(existsSync(file)).toBe(true);
+    expect(readFileSync(file).subarray(0, 5).toString()).toBe('%PDF-');
+  });
+
   it('has a skip link, landmarks and the main sections', () => {
     const doc = loadPage('/');
     expect(doc.querySelector('a.skip-link').getAttribute('href')).toBe('#main');
