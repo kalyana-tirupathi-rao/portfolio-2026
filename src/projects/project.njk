@@ -1,0 +1,103 @@
+---
+layout: base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "projects/{{ project.slug }}/"
+navSection: work
+ogType: article
+eleventyComputed:
+  title: "{{ project.title }} · Case study · {{ site.name }}"
+  description: "{{ project.summary }}"
+---
+{%- from "partials/macros.njk" import screenshot, extLink, resultsChart %}
+{%- set next = projects[(pagination.pageNumber + 1) % projects.length] %}
+<article class="study" aria-labelledby="study-title">
+  <header class="study__head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><span aria-current="page">{{ project.title }}</span></li>
+        </ol>
+      </nav>
+      <p class="label">{% if project.kind == "professional" %}Professional · {% endif %}{{ project.context }}</p>
+      <h1 class="study__title" id="study-title">{{ project.title }}</h1>
+      <p class="study__summary">{{ project.summary }}</p>
+      <dl class="ledger study__ledger">
+        <div class="ledger__row"><dt>Stack</dt><dd><ul class="inline-list">{% for t in project.tech %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+        {%- if project.demo %}
+        <div class="ledger__row"><dt>Demo</dt><dd>{{ extLink(project.demo, project.demo | replace("https://", "") | replace("/", "")) }}</dd></div>
+        {%- endif %}
+        {%- if project.code %}
+        <div class="ledger__row"><dt>Code</dt><dd>{{ extLink(project.code, project.code | replace("https://", "")) }}</dd></div>
+        {%- endif %}
+        {%- if project.confidential %}
+        <div class="ledger__row"><dt>Status</dt><dd><span class="stamp stamp--inline">{{ project.confidential }}</span></dd></div>
+        {%- endif %}
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap study__body{% if project.image %} study__body--with-shot{% endif %}">
+    <div class="study__text">
+      <section class="study__section" aria-labelledby="s-problem">
+        <h2 id="s-problem"><span class="label" aria-hidden="true">A</span> Problem</h2>
+        <p>{{ project.problem }}</p>
+      </section>
+
+      <section class="study__section" aria-labelledby="s-approach">
+        <h2 id="s-approach"><span class="label" aria-hidden="true">B</span> Approach</h2>
+        <ol class="steps">
+          {%- for step in project.approach %}
+          <li>{{ step }}</li>
+          {%- endfor %}
+        </ol>
+        {%- if project.attribution %}
+        <p class="study__credit"><strong>Credit.</strong> {{ project.attribution }}</p>
+        {%- endif %}
+      </section>
+
+      <section class="study__section" aria-labelledby="s-result">
+        <h2 id="s-result"><span class="label" aria-hidden="true">C</span> Result</h2>
+        <p>{{ project.result }}</p>
+        {%- if project.chart %}
+        {{ resultsChart(project.chart, 3) }}
+        {%- endif %}
+        {%- if project.confidentialityNote %}
+        <p class="study__confidential">{{ project.confidentialityNote }}</p>
+        {%- endif %}
+      </section>
+
+      <section class="study__section" aria-labelledby="s-limits">
+        <h2 id="s-limits"><span class="label" aria-hidden="true">D</span> Limitations</h2>
+        {%- if project.limitations.length %}
+        <ul class="limits">
+          {%- for item in project.limitations %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p>Because the engagement is confidential, I do not publish an evaluation of it. The diagram on the <a href="/">home page</a> is illustrative, not the client's architecture.</p>
+        {%- endif %}
+      </section>
+    </div>
+
+    {%- if project.image %}
+    <figure class="study__shot">
+      {{ screenshot(project.image, "(min-width: 60rem) 24rem, 100vw", true) }}
+      <figcaption>Screenshot of the live demo.{% if project.image.credit %} {{ project.image.credit }}{% endif %}</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+
+  <footer class="wrap study__next">
+    <a class="study__next-link" href="/projects/{{ next.slug }}/">
+      <span class="label">Next case study</span>
+      <span class="study__next-title">{{ next.title }}<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
+    </a>
+    <a class="text-link" href="/#work">All work</a>
+  </footer>
+</article>
